@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from "react";
+import Link from "next/link";
 import { Upload } from "lucide-react";
 import Button from "@/Components/Button";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
@@ -13,6 +14,7 @@ export default function SharePage() {
     email: "",
     phone: "",
     workedBefore: "",
+    sharePermission: false,
     experience: "",
     photo: null,
   });
@@ -77,6 +79,7 @@ export default function SharePage() {
       formDataToSend.append('phone', formData.phone);
       formDataToSend.append('workedBefore', formData.workedBefore);
       formDataToSend.append('experience', formData.experience);
+      formDataToSend.append('sharePermission', formData.sharePermission ? 'yes' : 'no');
 
       if (formData.photo) {
         formDataToSend.append('photo', formData.photo);
@@ -112,6 +115,7 @@ export default function SharePage() {
         workedBefore: "",
         experience: "",
         photo: null,
+        sharePermission: false,
       });
 
       // Hide success message after 5 seconds
@@ -165,7 +169,7 @@ export default function SharePage() {
           {/* Name Fields */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-10">
             <div>
-              <input
+              <input aria-label="First Name"
                 type="text"
                 name="firstName"
                 value={formData.firstName}
@@ -178,7 +182,7 @@ export default function SharePage() {
               />
             </div>
             <div>
-              <input
+              <input aria-label="Last Name"
                 type="text"
                 name="lastName"
                 value={formData.lastName}
@@ -193,10 +197,10 @@ export default function SharePage() {
           </div>
 
           {/* Radio Button Question */}
-          <div className="mb-10">
-            <h3 className="text-xl font-jomolhari text-form-text mb-8">
+          <fieldset className="mb-10">
+            <legend className="text-xl font-jomolhari text-form-text mb-8">
               Have you worked for PatRick in the past?
-            </h3>
+            </legend>
             <div className="space-y-4">
               <label className="flex items-center cursor-pointer">
                 <div className="relative">
@@ -206,9 +210,9 @@ export default function SharePage() {
                     value="yes"
                     checked={formData.workedBefore === "yes"}
                     onChange={() => handleRadioChange("yes")}
-                    className="sr-only"
+                    className="sr-only peer"
                   />
-                  <div className="w-6 h-6 border border-black rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 border border-black rounded-full flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-black peer-focus-visible:ring-offset-2">
                     {formData.workedBefore === "yes" && (
                       <div className="w-4 h-4 bg-black rounded-full"></div>
                     )}
@@ -226,9 +230,9 @@ export default function SharePage() {
                     value="no"
                     checked={formData.workedBefore === "no"}
                     onChange={() => handleRadioChange("no")}
-                    className="sr-only"
+                    className="sr-only peer"
                   />
-                  <div className="w-6 h-6 border border-black rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 border border-black rounded-full flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-black peer-focus-visible:ring-offset-2">
                     {formData.workedBefore === "no" && (
                       <div className="w-4 h-4 bg-black rounded-full"></div>
                     )}
@@ -239,11 +243,11 @@ export default function SharePage() {
                 </span>
               </label>
             </div>
-          </div>
+          </fieldset>
 
           {/* Email Field */}
           <div className="mb-10">
-            <input
+            <input aria-label="Email (Optional)"
               type="email"
               name="email"
               value={formData.email}
@@ -256,7 +260,7 @@ export default function SharePage() {
 
           {/* Phone Field */}
           <div className="mb-10">
-            <input
+            <input aria-label="Phone Number"
               type="tel"
               name="phone"
               value={formData.phone}
@@ -269,7 +273,7 @@ export default function SharePage() {
 
           {/* Experience Textarea */}
           <div className="mb-10">
-            <textarea
+            <textarea aria-label="Your experience"
               name="experience"
               value={formData.experience}
               onChange={handleInputChange}
@@ -290,26 +294,47 @@ export default function SharePage() {
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
               className={`
-                w-full border border-dashed border-form-border bg-form-background
+                w-full border border-dashed border-form-border bg-form-background focus-within:ring-2 focus-within:ring-form-border
                 flex flex-col items-center justify-center py-16 px-4 cursor-pointer
                 transition-colors duration-200
                 ${isDragOver ? "bg-gray-200" : ""}
               `}
               style={{ minHeight: "246px" }}
-              onClick={() => document.getElementById("photo-upload")?.click()}
+              onClick={(e) => {
+                if (e.target.id !== "photo-upload") document.getElementById("photo-upload")?.click();
+              }}
             >
               <input
                 id="photo-upload"
                 type="file"
                 accept="image/*"
                 onChange={handleFileChange}
-                className="hidden"
+                aria-label="Upload a photo (optional)"
+                className="sr-only peer"
               />
-              <Upload size={60} className="text-form-text mb-6" />
+              <Upload size={60} className="text-form-text mb-6" aria-hidden="true" />
               <span className="text-xl font-jomolhari text-form-text">
                 {formData.photo ? formData.photo.name : "Upload a photo"}
               </span>
             </div>
+          </div>
+
+          {/* Permission to publish */}
+          <div className="mb-10">
+            <label className="flex items-start gap-4 cursor-pointer text-xl font-jomolhari text-form-text">
+              <input
+                type="checkbox"
+                name="sharePermission"
+                checked={formData.sharePermission}
+                onChange={(e) => setFormData((prev) => ({ ...prev, sharePermission: e.target.checked }))}
+                className="mt-1.5 h-5 w-5 shrink-0 accent-black"
+              />
+              <span>You can share my first name, story and photo on your website.</span>
+            </label>
+            <p className="mt-4 text-base text-form-text">
+              We use your details only to read and follow up on your story. See our{" "}
+              <Link href="/privacy" className="underline">Privacy Policy</Link>.
+            </p>
           </div>
 
           {/* Submit Button */}

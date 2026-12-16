@@ -5,7 +5,7 @@ export default function LaFire() {
   <div className="max-w-[90%] grid grid-cols-1 lg:grid-cols-2 gap-8 mx-auto lg:items-center">
     <div className="col-span-1 lg:ms-8">
       <h3 className="jomol text-3xl lg:text-4xl text-white">
-        Heading up <span className="text-[#E84D2F]">North</span>
+        Heading up <span className="text-[#C73A1F]">North</span>
       </h3>
       <div className="h-0.5 bg-white/30 w-10"></div>
       <p className="lg:w-8/12 text-white mt-2 text-base lg:text-lg">

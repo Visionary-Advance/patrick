@@ -86,10 +86,10 @@ const Footer = () => {
         
         {/* Social Media Icons */}
         <div className="flex justify-end space-x-2">
-          <Link href="https://www.facebook.com/PatRickWildfire/" className="hover:opacity-80">
+          <Link href="https://www.facebook.com/PatRickWildfire/" aria-label="PatRick Environmental on Facebook" className="hover:opacity-80">
             <FaFacebook size={20} />
           </Link>
-          <Link href="https://www.instagram.com/patrick_environmental/?hl=en" className="hover:opacity-80">
+          <Link href="https://www.instagram.com/patrick_environmental/?hl=en" aria-label="PatRick Environmental on Instagram" className="hover:opacity-80">
             <FaInstagram size={20} />
           </Link>
         </div>
@@ -97,7 +97,7 @@ const Footer = () => {
         {/* Divider */}
         <div className="border-t border-1 border-white/90 my-2"></div>
         <div className='text-white text-center'>
-          <p>Copyright © {getCurrentYear()} Patrick Envirionmental. All rights reserved.</p>
+          <p>Copyright © {getCurrentYear()} Patrick Envirionmental. All rights reserved. <Link href="/privacy" className="underline">Privacy Policy</Link></p>
           <p>Powered by <span className=' '><Link target='_blank' rel='nofollow' href={'https://visionaryadvance.com'}>Visionary Advance</Link></span></p>
         </div>
       </div>

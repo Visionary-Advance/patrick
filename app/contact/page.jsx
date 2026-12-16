@@ -109,7 +109,7 @@ export default function Contact() {
                 </Link>
               </div>
               <div className="text-center mb-3 underline">
-                <button className="text-2xl" onClick={toggleDropdown}>
+                <button type="button" className="text-2xl" onClick={toggleDropdown} aria-label="Show office locations" aria-expanded={isDropdownVisible}>
                   <FaArrowAltCircleDown />
                 </button>
               </div>

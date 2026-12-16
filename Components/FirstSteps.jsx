@@ -27,7 +27,7 @@ export default function FirstSteps() {
                   <div className="p-6 pl-8">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                       <div>
-                        <h4 className="jomol text-xl sm:text-2xl text-black group-hover:text-[#E84D2F] transition-colors duration-300">
+                        <h4 className="jomol text-xl sm:text-2xl text-black group-hover:text-[#C73A1F] transition-colors duration-300">
                           Wildland Firefighter
                         </h4>
                         <p className="roboto text-sm text-gray-600 mt-1">All Locations &bull; Full Season</p>

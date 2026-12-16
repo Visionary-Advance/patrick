@@ -751,6 +751,7 @@ const InteractiveWildfireMap = () => {
                 Map Type
               </div>
               <select
+                aria-label="Map type"
                 value={mapType}
                 onChange={(e) => changeMapType(e.target.value)}
                 className="w-full px-2 py-1 border border-gray-300 rounded text-sm"

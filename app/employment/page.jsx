@@ -61,7 +61,7 @@ export default function Careers() {
           <div className="space-y-8">
             <h1 className="text-4xl lg:text-5xl jomol font-bold text-black leading-tight">
               Ready To Make a Difference?
-              <span className="block text-2xl lg:text-3xl text-[#E84D2F] mt-3">
+              <span className="block text-2xl lg:text-3xl text-[#C73A1F] mt-3">
                 Wildland Firefighter Jobs &mdash; No Experience Required
               </span>
             </h1>
@@ -140,12 +140,12 @@ export default function Careers() {
             Wildland Firefighters – Now Hiring for the 2026 Fire Season
           </h2>
           <div className="inline-block bg-gradient-to-r from-[#E84D2F]/10 to-orange-100 rounded-lg px-6 py-4 mb-6">
-            <p className="text-2xl lg:text-3xl font-bold text-[#E84D2F]">
+            <p className="text-2xl lg:text-3xl font-bold text-[#C73A1F]">
               Starting Pay: $33.00–$40.00/hour
             </p>
             <p className="text-sm lg:text-base font-normal text-gray-600 mt-1">(includes $4.93 Health &amp; Welfare first 40 Reg Hrs. H/W is not paid on OT)</p>
           </div>
-          <p className="text-xl font-semibold text-[#E84D2F] max-w-5xl mx-auto mb-4 uppercase tracking-wide">
+          <p className="text-xl font-semibold text-[#C73A1F] max-w-5xl mx-auto mb-4 uppercase tracking-wide">
             No experience required
           </p>
           <p className="text-xl text-black leading-relaxed max-w-5xl mx-auto">
@@ -167,19 +167,19 @@ export default function Careers() {
             </h3>
             <div className="text-lg text-black leading-relaxed space-y-3">
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Travel across the U.S. for 14–30 days at a time</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Work 10–16 hour shifts in the field</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Earn significant overtime (20–50+ hours/week)</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Take on challenging, rewarding work with real impact</p>
               </div>
             </div>
@@ -192,19 +192,19 @@ export default function Careers() {
             </h3>
             <div className="text-lg text-black leading-relaxed space-y-3">
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Competitive pay with strong overtime opportunities</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Hands-on training and career-building experience</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Work that directly supports communities and the environment</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-[#E84D2F] mt-1 shrink-0">&#9650;</span>
+                <span className="text-[#C73A1F] mt-1 shrink-0">&#9650;</span>
                 <p>Be part of a respected, experienced firefighting organization</p>
               </div>
             </div>
@@ -223,23 +223,23 @@ export default function Careers() {
           </h3>
           <div className="text-lg lg:text-xl leading-relaxed space-y-3">
             <div className="flex items-start gap-3">
-              <span className="text-[#E84D2F] mt-1 shrink-0">&#9654;</span>
+              <span className="text-[#C73A1F] mt-1 shrink-0">&#9654;</span>
               <p>Physically fit individuals ready for demanding outdoor work</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-[#E84D2F] mt-1 shrink-0">&#9654;</span>
+              <span className="text-[#C73A1F] mt-1 shrink-0">&#9654;</span>
               <p>Ability to hike long distances, lift, dig, and work in hot, smoky conditions</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-[#E84D2F] mt-1 shrink-0">&#9654;</span>
+              <span className="text-[#C73A1F] mt-1 shrink-0">&#9654;</span>
               <p>Must be 18+ to deploy on fires</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-[#E84D2F] mt-1 shrink-0">&#9654;</span>
+              <span className="text-[#C73A1F] mt-1 shrink-0">&#9654;</span>
               <p>Willingness to travel and respond quickly to dispatch calls</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-[#E84D2F] mt-1 shrink-0">&#9654;</span>
+              <span className="text-[#C73A1F] mt-1 shrink-0">&#9654;</span>
               <p>Must live within 2 hours of one of our bases</p>
             </div>
           </div>
@@ -295,25 +295,25 @@ export default function Careers() {
           </p>
           <div className="space-y-3 text-gray-800">
             <div className="flex items-start gap-2">
-              <span className="text-[#E84D2F] font-bold shrink-0">1.</span>
+              <span className="text-[#C73A1F] font-bold shrink-0">1.</span>
               <p><strong>After completing your IS-100 or IS-700 course</strong>, go to the certificate page and look for a <strong>&ldquo;Download Certificate&rdquo;</strong> or <strong>&ldquo;Save as PDF&rdquo;</strong> button — do not use your browser&apos;s Print function.</p>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-[#E84D2F] font-bold shrink-0">2.</span>
+              <span className="text-[#C73A1F] font-bold shrink-0">2.</span>
               <p><strong>If you only see a &ldquo;Print&rdquo; option</strong>, choose <strong>Print &rarr; Save as PDF</strong> (not a physical printer). On Chrome/Edge, select &ldquo;Save as PDF&rdquo; as the destination.</p>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-[#E84D2F] font-bold shrink-0">3.</span>
+              <span className="text-[#C73A1F] font-bold shrink-0">3.</span>
               <p><strong>Do not rename a .jpg or screenshot file to .pdf.</strong> Files must be actual PDF documents, not images with a renamed extension.</p>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-[#E84D2F] font-bold shrink-0">4.</span>
+              <span className="text-[#C73A1F] font-bold shrink-0">4.</span>
               <p><strong>To verify your file is a real PDF</strong>: open it — if it displays in a PDF viewer (like Adobe Acrobat or your browser&apos;s PDF viewer) and shows proper certificate text, it is valid.</p>
             </div>
           </div>
           <p className="mt-4 text-gray-700 text-sm">
             If you are still having trouble, try completing your course through{' '}
-            <a href="https://www.safetyunlimited.com" target="_blank" rel="noopener noreferrer" className="text-[#E84D2F] underline font-semibold hover:text-red-700">
+            <a href="https://www.safetyunlimited.com" target="_blank" rel="noopener noreferrer" className="text-[#C73A1F] underline font-semibold hover:text-red-700">
               Safety Unlimited
             </a>
             {' '}and download the certificate directly from their platform.
@@ -324,15 +324,15 @@ export default function Careers() {
         <div className="mb-12 relative">
           <div className="text-center mb-8">
             <h3 className="text-4xl lg:text-6xl font-bold text-black">
-              Apply <span className="text-[#E84D2F]">Today</span>
+              Apply <span className="text-[#C73A1F]">Today</span>
             </h3>
             <div className="mt-3 mx-auto w-24 h-1 bg-gradient-to-r from-[#E84D2F] to-orange-400 rounded-full"></div>
           </div>
           <div className="text-lg lg:text-xl text-black leading-relaxed space-y-4">
             <p>Click the link below to get started. During the application process, you will need to:</p>
             <div className="space-y-2 ml-2">
-              <p>• Upload your resume – <strong className="text-[#E84D2F]">Mandatory to apply</strong></p>
-              <p>• Submit IS-100 and IS-700 certificates (PDF format) – <strong className="text-[#E84D2F]">Mandatory to apply</strong></p>
+              <p>• Upload your resume – <strong className="text-[#C73A1F]">Mandatory to apply</strong></p>
+              <p>• Submit IS-100 and IS-700 certificates (PDF format) – <strong className="text-[#C73A1F]">Mandatory to apply</strong></p>
             </div>
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-5 mt-4">
               <p className="font-semibold text-blue-900 mb-2">Where to Complete Your Free ICS Courses</p>
@@ -342,7 +342,7 @@ export default function Careers() {
                 ICS-700 are available again as free online courses:
               </p>
               <p className="mt-2 ml-2">
-                <a href="https://training.fema.gov/nims/" target="_blank" rel="noopener noreferrer" className="text-[#E84D2F] font-semibold underline hover:text-red-700 transition-colors">
+                <a href="https://training.fema.gov/nims/" target="_blank" rel="noopener noreferrer" className="text-[#C73A1F] font-semibold underline hover:text-red-700 transition-colors">
                   training.fema.gov/nims
                 </a>
               </p>
@@ -359,7 +359,7 @@ export default function Careers() {
               <p className="mt-3 text-gray-800">
                 The process is very similar to FEMA&apos;s system and is simple to complete.
                 You can access the courses here:{' '}
-                <a href="https://www.safetyunlimited.com" target="_blank" rel="noopener noreferrer" className="text-[#E84D2F] font-semibold underline hover:text-red-700 transition-colors">
+                <a href="https://www.safetyunlimited.com" target="_blank" rel="noopener noreferrer" className="text-[#C73A1F] font-semibold underline hover:text-red-700 transition-colors">
                   www.safetyunlimited.com
                 </a>
               </p>
@@ -378,7 +378,7 @@ export default function Careers() {
               <div className="p-6 pl-8">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
-                    <h3 className="jomol text-xl lg:text-2xl text-black group-hover:text-[#E84D2F] transition-colors duration-300">
+                    <h3 className="jomol text-xl lg:text-2xl text-black group-hover:text-[#C73A1F] transition-colors duration-300">
                       Wildland Firefighter
                     </h3>
                     <p className="roboto text-sm text-gray-600 mt-1">All Locations &bull; Full Season</p>
@@ -413,17 +413,17 @@ export default function Careers() {
               <p className="font-semibold text-lg text-black">Required Entry-Level Training</p>
               <div className="mt-2 grid sm:grid-cols-3 gap-3">
                 <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
-                  <p className="font-bold text-[#E84D2F] text-lg">S-190</p>
+                  <p className="font-bold text-[#C73A1F] text-lg">S-190</p>
                   <p className="text-sm text-gray-700 mt-1">Introduction to Wildland Fire Behavior</p>
                   <p className="text-xs text-gray-500 mt-1">6 hours</p>
                 </div>
                 <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
-                  <p className="font-bold text-[#E84D2F] text-lg">S-130</p>
+                  <p className="font-bold text-[#C73A1F] text-lg">S-130</p>
                   <p className="text-sm text-gray-700 mt-1">Firefighter Training</p>
                   <p className="text-xs text-gray-500 mt-1">30 hours</p>
                 </div>
                 <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
-                  <p className="font-bold text-[#E84D2F] text-lg">L-180</p>
+                  <p className="font-bold text-[#C73A1F] text-lg">L-180</p>
                   <p className="text-sm text-gray-700 mt-1">Human Factors in Wildland Fire Service</p>
                 </div>
               </div>
@@ -471,7 +471,7 @@ export default function Careers() {
             joining the team. We look forward to growing the PatRick family and welcoming new members to our team.
           </p>
           <a href="https://patrickfire.embera.co/job-application/" target="_blank" rel="noopener noreferrer"
-            className="inline-block mt-6 bg-white text-[#E84D2F] font-bold px-10 py-3 rounded-lg text-lg hover:bg-gray-100 transition-colors duration-200 shadow-lg">
+            className="inline-block mt-6 bg-white text-[#C73A1F] font-bold px-10 py-3 rounded-lg text-lg hover:bg-gray-100 transition-colors duration-200 shadow-lg">
             Start Your Application
           </a>
         </div>
@@ -537,7 +537,7 @@ export default function Careers() {
             Employee Experiences
           </h2>
           <div className="relative max-w-6xl mx-auto">
-            <div className="text-[#E84D2F] text-8xl lg:text-9xl font-bold absolute -top-8 -left-4 lg:-left-8">
+            <div className="text-[#C73A1F] text-8xl lg:text-9xl font-bold absolute -top-8 -left-4 lg:-left-8">
               &ldquo;
             </div>
             <p className="text-2xl  text-black leading-relaxed italic px-8 lg:px-16">
@@ -547,7 +547,7 @@ export default function Careers() {
               and I bonded like brothers. I learned so many valuable lessons
               that I can apply to any aspect of my life.
             </p>
-            <div className="text-[#E84D2F]  text-8xl lg:text-9xl font-bold absolute -bottom-8 -right-4 lg:-right-8">
+            <div className="text-[#C73A1F]  text-8xl lg:text-9xl font-bold absolute -bottom-8 -right-4 lg:-right-8">
               &rdquo;
             </div>
           </div>
@@ -562,7 +562,7 @@ export default function Careers() {
             <div key={index} className="mb-4 border-b pb-4">
               <button
                 onClick={() => toggleFaq(index)}
-                className="cursor-pointer font-semibold text-xl w-full text-left hover:text-[#E84D2F]  transition-colors py-2"
+                className="cursor-pointer font-semibold text-xl w-full text-left hover:text-[#C73A1F]  transition-colors py-2"
               >
                 {faq.question}
               </button>

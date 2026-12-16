@@ -12,6 +12,12 @@ export default function sitemap() {
 
   return [
     {
+      url: `${baseUrl}/privacy`,
+      lastModified: new Date('2026-12-16'),
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
       url: baseUrl,
       lastModified: new Date(),
       changeFrequency: 'weekly',

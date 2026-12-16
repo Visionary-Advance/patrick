@@ -24,6 +24,7 @@ export async function POST(request) {
     const phone = formData.get('phone');
     const workedBefore = formData.get('workedBefore');
     const experience = formData.get('experience');
+    const sharePermission = formData.get('sharePermission') === 'yes';
     const photo = formData.get('photo');
     const recaptchaToken = formData.get('recaptchaToken');
 
@@ -58,6 +59,7 @@ export async function POST(request) {
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Phone:</strong> ${phone}</p>
         <p><strong>Worked for Patrick before:</strong> ${workedBefore === 'yes' ? 'Yes' : 'No'}</p>
+        <p><strong>OK to publish first name, story and photo on the website:</strong> ${sharePermission ? 'Yes' : 'No (do not publish)'}</p>
         <p><strong>Experience:</strong></p>
         <p>${experience.replace(/\n/g, '<br>')}</p>
         ${photo ? '<p><strong>Photo:</strong> See attachment</p>' : ''}

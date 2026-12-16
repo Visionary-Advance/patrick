@@ -139,7 +139,7 @@ export default function StatsGroup() {
             <div className="text-center sm:text-left">
               <h3 
                 ref={el => statsRef.current[index] = el}
-                className="text-[#E84D2F] text-5xl jomol"
+                className="text-[#C73A1F] text-5xl jomol"
               >
                 0{stat.suffix}
               </h3>

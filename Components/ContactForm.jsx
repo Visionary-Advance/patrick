@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { trackEvent } from '@/lib/analytics';
 
@@ -172,6 +173,10 @@ export default function ContactForm() {
           >
             {form.formState.isSubmitting ? "SUBMITTING..." : "SUBMIT"}
           </button>
+          <p className="mt-3 text-center text-sm text-gray-700">
+            We use your details only to reply to you. See our{" "}
+            <Link href="/privacy" className="underline">Privacy Policy</Link>.
+          </p>
         </form>
         </div>
       </div>

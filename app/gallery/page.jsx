@@ -146,8 +146,17 @@ const Gallery = () => {
         {displayedImages.map((image, index) => (
           <div
             key={image.id || index}
-            className="relative aspect-square rounded-lg overflow-hidden cursor-pointer group transition-transform duration-200 hover:scale-105"
+            role="button"
+            tabIndex={0}
+            aria-label={`Open photo ${index + 1} in slideshow`}
+            className="relative aspect-square rounded-lg overflow-hidden cursor-pointer group transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C73A1F]"
             onClick={() => openSlideshow(index)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openSlideshow(index);
+              }
+            }}
           >
             {/* Animated skeleton loader */}
             {!loadedImages[index] && <ImageSkeleton />}
@@ -228,6 +237,8 @@ const Gallery = () => {
         <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50">
           {/* Close Button */}
           <button
+            type="button"
+            aria-label="Close slideshow"
             className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-all z-10"
             onClick={closeSlideshow}
           >
@@ -238,6 +249,8 @@ const Gallery = () => {
 
           {/* Previous Button */}
           <button
+            type="button"
+            aria-label="Previous photo"
             className="absolute left-4 w-12 h-12 flex items-center justify-center rounded-full bg-[#E84D2F] hover:bg-[#c23d22] active:bg-[#a33419] text-white transition-all shadow-lg hover:shadow-xl hover:scale-110 z-10"
             onClick={prevImage}
           >
@@ -293,6 +306,8 @@ const Gallery = () => {
 
           {/* Next Button */}
           <button
+            type="button"
+            aria-label="Next photo"
             className="absolute right-4 w-12 h-12 flex items-center justify-center rounded-full bg-[#E84D2F] hover:bg-[#c23d22] active:bg-[#a33419] text-white transition-all shadow-lg hover:shadow-xl hover:scale-110 z-10"
             onClick={nextImage}
           >

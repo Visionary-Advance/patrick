@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
+import { clean, escapeHtml, escapeMultiline, isEmail, oneLine } from '@/lib/email-safety';
 
 async function verifyRecaptcha(token) {
   const secret = process.env.RECAPTCHA_SECRET_KEY;
@@ -7,7 +8,7 @@ async function verifyRecaptcha(token) {
   const res = await fetch('https://www.google.com/recaptcha/api/siteverify', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: `secret=${secret}&response=${token}`,
+    body: `secret=${encodeURIComponent(secret)}&response=${encodeURIComponent(token)}`,
   });
   const data = await res.json();
   // Accept if score >= 0.5 (0 = bot, 1 = human)
@@ -18,7 +19,12 @@ export async function POST(request) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     const body = await request.json();
-    const { firstName, lastName, email, phoneNumber, message, recaptchaToken } = body;
+    const firstName = oneLine(clean(body?.firstName, 100));
+    const lastName = oneLine(clean(body?.lastName, 100));
+    const email = oneLine(clean(body?.email, 254));
+    const phoneNumber = oneLine(clean(body?.phoneNumber, 40));
+    const message = clean(body?.message, 5000);
+    const recaptchaToken = clean(body?.recaptchaToken, 4000);
 
     // Validate required fields
     if (!firstName || !lastName || !email || !phoneNumber || !message) {
@@ -27,10 +33,13 @@ export async function POST(request) {
         { status: 400 }
       );
     }
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
+    }
 
-    // Verify reCAPTCHA
-    if (recaptchaToken) {
-      const isHuman = await verifyRecaptcha(recaptchaToken);
+    // Verify reCAPTCHA. Once the secret key is set, a token is required.
+    if (process.env.RECAPTCHA_SECRET_KEY || recaptchaToken) {
+      const isHuman = recaptchaToken ? await verifyRecaptcha(recaptchaToken) : false;
       if (!isHuman) {
         return NextResponse.json(
           { error: 'reCAPTCHA verification failed. Please try again.' },
@@ -47,11 +56,11 @@ export async function POST(request) {
       subject: `New Contact Form Submission from ${firstName} ${lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phoneNumber}</p>
+        <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(phoneNumber)}</p>
         <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <p>${escapeMultiline(message)}</p>
       `,
     });
 

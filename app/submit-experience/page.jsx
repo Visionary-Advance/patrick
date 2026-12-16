@@ -33,9 +33,20 @@ export default function SharePage() {
     setFormData((prev) => ({ ...prev, workedBefore: value }));
   };
 
+  // Photos over 4 MB can't be sent through the form, so catch them here.
+  const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
+  const acceptPhoto = (file) => {
+    if (file && file.size > MAX_PHOTO_BYTES) {
+      setSubmitStatus({ show: true, success: false, message: "That photo is over 4 MB. Please choose a smaller one." });
+      return;
+    }
+    setSubmitStatus((prev) => (prev.show && !prev.success ? { show: false, success: false, message: "" } : prev));
+    setFormData((prev) => ({ ...prev, photo: file }));
+  };
+
   const handleFileChange = (e) => {
     const file = e.target.files?.[0] || null;
-    setFormData((prev) => ({ ...prev, photo: file }));
+    acceptPhoto(file);
   };
 
   const handleDragOver = (e) => {
@@ -53,7 +64,7 @@ export default function SharePage() {
     setIsDragOver(false);
     const file = e.dataTransfer.files[0];
     if (file && file.type.startsWith("image/")) {
-      setFormData((prev) => ({ ...prev, photo: file }));
+      acceptPhoto(file);
     }
   };
 
